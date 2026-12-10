@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>dev</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+<style>body{margin:0;background:#222}canvas{width:960px;height:540px}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+window.THREE = THREE;
+const load = (src) => new Promise((ok, err) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = err; document.head.appendChild(s); });
+await load('../lib/stage.js'); await load('../lib/sound.js'); await load('../styles/ferrova-rodabase.js');
+const style = STYLES[0];
+const samples = +(new URLSearchParams(location.search).get('samples') || 16);
+const S = await K.run(document.getElementById('c'), style, { samples });
+window.S = S; window.style = style; window.seek = (t) => S.seek(t); window.DURATION = style.duration;
+window.READY = true;
+</script></body></html>
