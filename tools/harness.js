@@ -12,7 +12,7 @@ async function open(url, { gpu = true } = {}) {
   await page.route('https://fonts.googleapis.com/**', (r) => r.fulfill({ body: fs.readFileSync(path.join(DEPS, 'fonts.css'), 'utf8'), contentType: 'text/css', headers: { 'access-control-allow-origin': '*' } }));
   await page.route('https://fonts.gstatic.com/**', (r) => { const f = path.join(DEPS, 'gfonts', new URL(r.request().url()).pathname.slice(1).replace(/\//g, '_')); r.fulfill({ body: fs.readFileSync(f), contentType: 'font/woff2', headers: { 'access-control-allow-origin': '*' } }); });
   await page.goto(url);
-  await page.waitForFunction(() => window.READY === true, null, { timeout: 600000 });
+  await page.waitForFunction(() => window.READY === true || typeof window.seek === 'function', null, { timeout: 600000 });
   return { browser, page };
 }
 async function grab(page, t, type = 'image/jpeg', q = 0.92) {

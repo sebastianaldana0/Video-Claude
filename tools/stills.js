@@ -5,7 +5,7 @@ const fs = require('fs');
   const [samples, ...ts] = process.argv.slice(2);
   const out = '/tmp/claude-0/s/532394524621/scratchpad/stills'; fs.mkdirSync(out, { recursive: true });
   const t0 = Date.now();
-  const { browser, page } = await open('file://' + __dirname + '/dev.html?samples=' + samples);
+  const { browser, page } = await open('file://' + __dirname + '/../ferrova.html'); await page.evaluate((n) => { window.S.samples = n; }, +samples);
   console.log('ready', (Date.now() - t0) / 1000, 's');
   console.log(await page.evaluate(() => { const g = document.querySelector('canvas').getContext('webgl2'); const d = g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'n/a'; }));
   for (const t of ts) {
